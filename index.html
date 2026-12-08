@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#17251f" />
+  <title>GODS: Rise of Civilization</title>
+</head>
+<body>
+  <div id="game-root">
+    <div id="world-root" aria-label="Mundo tridimensional"></div>
+    <div id="phaser-root"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">✦</span><div><strong>GODS</strong><small>RISE OF CIVILIZATION</small></div></div>
+      <div class="era"><span>ERA I</span><strong>PREHISTORIA</strong></div>
+      <div class="stat"><small>POBLACIÓN</small><strong id="population">6</strong></div>
+      <div class="stat"><small>ALIMENTOS</small><strong id="food">42</strong></div>
+      <div class="stat"><small>AGUA</small><strong id="water">36</strong></div>
+      <div class="stat"><small>MADERA</small><strong id="wood">18</strong></div>
+      <div class="stat"><small>FE DIVINA</small><strong id="faith">100</strong></div>
+      <div class="time-controls"><button data-speed="0">Ⅱ</button><button data-speed="1" class="active">▶</button><button data-speed="2">▶▶</button><button data-speed="4">▶▶▶</button></div>
+    </header>
+    <aside class="left-panel glass">
+      <div class="panel-heading"><span>DOMINIO DIVINO</span><i>✧</i></div>
+      <p class="muted">Guía el destino de tu pueblo.</p>
+      <div class="power-list">
+        <button class="power selected" data-power="blessing"><span class="power-icon">✧</span><span><b>Bendición</b><small>Restaura a un habitante</small></span><em>25 ✦</em></button>
+        <button class="power" data-power="food"><span class="power-icon">♧</span><span><b>Crear alimentos</b><small>Abundancia para el pueblo</small></span><em>20 ✦</em></button>
+        <button class="power" data-power="rain"><span class="power-icon">☂</span><span><b>Lluvia divina</b><small>Riega la tierra y los cultivos</small></span><em>30 ✦</em></button>
+      </div>
+      <button id="cast-power" class="save-button cast-button">Invocar poder divino</button>
+      <div class="divider"></div>
+      <div class="panel-heading"><span>ESTADO DEL MUNDO</span></div>
+      <div class="world-status"><span>☀</span><div><b id="weather">Día despejado</b><small id="day-label">Día 1 · Mañana</small></div></div>
+      <div class="world-status"><span>⌂</span><div><b id="village-status">Campamento inicial</b><small id="village-detail">Una comunidad en crecimiento</small></div></div>
+      <div class="divider"></div>
+      <div class="panel-heading"><span>ECONOMÍA DEL ASENTAMIENTO</span></div>
+      <div class="management-stats"><span>🌾 Parcelas: <b id="field-count">1</b></span><span>🐐 Rebaño: <b id="livestock-count">0</b></span></div>
+      <div class="management-actions"><button id="add-field">+ Crear parcela · 2 madera</button><button id="domesticate">Domesticar animal</button></div>
+      <div class="hint">Los agricultores cultivan las parcelas. Los pastores cuidan el rebaño y ayudan a producir alimento.</div>
+    </aside>
+    <aside class="right-panel glass" id="citizen-panel">
+      <div class="panel-heading"><span>HABITANTE</span><button id="close-citizen" aria-label="Cerrar">×</button></div>
+      <div id="citizen-empty" class="empty-state"><span>♙</span><b>Ningún habitante seleccionado</b><small>Toca a un miembro de la comunidad para inspeccionarlo.</small></div>
+      <div id="citizen-details" hidden>
+        <div class="citizen-name" id="citizen-name">Aru</div><div class="citizen-meta" id="citizen-meta">Adulto · Recolector</div>
+        <div class="needs" id="citizen-needs"></div>
+        <div class="citizen-task" id="citizen-task">Buscando recursos</div>
+        <div class="job-control"><label for="job-select">Asignar profesión</label><select id="job-select" class="job-select"><option>Agricultor</option><option>Recolector</option><option>Constructor</option><option>Pastora</option><option>Exploradora</option></select><button id="assign-job" class="save-button">Confirmar profesión</button></div>
+        <div class="citizen-task" id="family-detail">Familia: sin descendientes</div>
+      </div>
+    </aside>
+    <footer class="bottom-bar"><div class="history"><span>✧</span><div><b id="event-title">Una nueva historia comienza</b><small id="event-text">Tu pueblo ha encontrado un valle fértil para establecerse.</small></div></div><div class="controls-hint">ARRASTRAR · ROTAR &nbsp; RUEDA · ZOOM &nbsp; WASD · MOVER</div><button id="load-button" class="save-button secondary-save">Cargar</button><button id="save-button" class="save-button">Guardar partida</button></footer>
+    <div id="toast" role="status"></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
